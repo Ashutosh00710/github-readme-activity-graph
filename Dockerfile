@@ -12,7 +12,7 @@ COPY tsconfig.json ./
 COPY src ./src
 # src/worker.ts is the Cloudflare Worker entry; the self-host image runs main.js.
 RUN npx tsc -p tsconfig.json && test -f dist/main.js \
-    && rm dist/worker.js dist/worker.js.map
+    && rm -f dist/worker.js dist/worker.js.map
 
 FROM node:24-alpine
 ENV NODE_ENV=production \
