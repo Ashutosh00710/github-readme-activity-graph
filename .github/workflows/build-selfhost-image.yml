@@ -13,7 +13,12 @@ on:
     branches: [main]
     paths-ignore:
       - "**.md"
-      - "assets/**"
+      # Upstream's static site and Cloudflare Worker config aren't in the image.
+      - "asset/**"
+      - "index.html"
+      - "script.js"
+      - "styles.css"
+      - "wrangler.jsonc"
   pull_request:
     branches: [main]
   workflow_dispatch:
