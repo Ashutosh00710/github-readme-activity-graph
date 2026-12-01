@@ -21,7 +21,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 # typescript, ts-node, nodemon, supertest and the @types packages are
 # devDependencies in this fork (upstream lists them under dependencies).
-RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
+# Then drop npm: it is only needed to install, its bundled brace-expansion and
+# undici carry High CVEs, and nothing runs npm/npx at runtime.
+RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=build /app/dist ./dist
 USER node
 EXPOSE 5100
