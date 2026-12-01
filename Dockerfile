@@ -4,16 +4,23 @@
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# tsc only needs typescript and the @types packages. --omit=optional and
+# --ignore-scripts skip the workerd/esbuild platform binaries that upstream's
+# wrangler (Cloudflare Worker deploys) pulls in.
+RUN npm ci --no-audit --no-fund --omit=optional --ignore-scripts
 COPY tsconfig.json ./
 COPY src ./src
-RUN npx tsc -p tsconfig.json && test -f dist/main.js
+# src/worker.ts is the Cloudflare Worker entry; the self-host image runs main.js.
+RUN npx tsc -p tsconfig.json && test -f dist/main.js \
+    && rm -f dist/worker.js dist/worker.js.map
 
 FROM node:24-alpine
 ENV NODE_ENV=production \
     PORT=5100
 WORKDIR /app
 COPY package.json package-lock.json ./
+# typescript, ts-node, nodemon, supertest and the @types packages are
+# devDependencies in this fork (upstream lists them under dependencies).
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 COPY --from=build /app/dist ./dist
 USER node
