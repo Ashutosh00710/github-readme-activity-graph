@@ -56,8 +56,8 @@ describe('Fetching Tests', () => {
         afterEach(() => {
             global.fetch = realFetch;
         });
-        const respond = (status: number, headers: Record<string, string> = {}) => {
-            global.fetch = jest.fn().mockResolvedValue(new Response('{}', { status, headers }));
+        const respond = (status: number) => {
+            global.fetch = jest.fn().mockResolvedValue(new Response('{}', { status }));
         };
 
         it('passes a timeout signal to fetch', async () => {
@@ -67,19 +67,24 @@ describe('Fetching Tests', () => {
             expect(init.signal).toBeInstanceOf(AbortSignal);
         });
 
-        it.each([
-            [429, {}],
-            [403, { 'retry-after': '60' }],
-            [403, { 'x-ratelimit-remaining': '0' }],
-        ])('reports a rate limit for %i %j', async (status, headers) => {
-            respond(status, headers);
+        it.each([429, 403])('reports a rate limit for %i', async (status) => {
+            respond(status);
             expect(await new Fetcher('someone').fetchContributions(31)).toEqual(
                 '💥 API rate limit exceeded. Please deploy your own instance.',
             );
         });
 
+        it('reports a timeout', async () => {
+            global.fetch = jest
+                .fn()
+                .mockRejectedValue(new DOMException('The operation timed out.', 'TimeoutError'));
+            expect(await new Fetcher('someone').fetchContributions(31)).toEqual(
+                '⏳ GitHub API timed out. Please try again later.',
+            );
+        });
+
         it('keeps the generic message for other errors', async () => {
-            respond(403);
+            respond(500);
             expect(await new Fetcher('someone').fetchContributions(31)).toEqual(
                 `Can't fetch any contribution. Please check your username 😬`,
             );

@@ -1,7 +1,7 @@
 import moment from 'moment';
 import { Query, UserDetails, Week, ContributionDay, ResponseOfApi } from 'src/interfaces/interface';
 
-const FETCH_TIMEOUT_MS = 10_000;
+const FETCH_TIMEOUT_MS = 8_000;
 const RATE_LIMIT_MESSAGE = '💥 API rate limit exceeded. Please deploy your own instance.';
 
 class RateLimitError extends Error {}
@@ -56,16 +56,13 @@ export class Fetcher {
             // Fail fast instead of holding the request open when GitHub hangs
             signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         });
-        // 429, or a 403 with Retry-After / an exhausted quota, is a (secondary) rate limit
-        if (
-            response.status === 429 ||
-            (response.status === 403 &&
-                (response.headers.has('retry-after') ||
-                    response.headers.get('x-ratelimit-remaining') === '0'))
-        ) {
-            throw new RateLimitError(`GitHub API rate limited (status ${response.status})`);
-        }
         if (!response.ok) {
+            // Free the connection; the error body isn't used
+            await response.body?.cancel();
+            // GitHub answers (secondary) rate limits with 403 or 429
+            if (response.status === 403 || response.status === 429) {
+                throw new RateLimitError(`GitHub API rate limited (status ${response.status})`);
+            }
             throw new Error(`GitHub API responded with status ${response.status}`);
         }
         return { data: (await response.json()) as ResponseOfApi };
@@ -141,6 +138,9 @@ export class Fetcher {
         } catch (error) {
             console.log('error: ', error);
             if (error instanceof RateLimitError) return RATE_LIMIT_MESSAGE;
+            // AbortSignal.timeout rejects with a DOMException named TimeoutError
+            if ((error as Error)?.name === 'TimeoutError')
+                return '⏳ GitHub API timed out. Please try again later.';
             return `Can't fetch any contribution. Please check your username 😬`;
         }
     }
