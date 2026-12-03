@@ -50,4 +50,39 @@ describe('Fetching Tests', () => {
             expect(data).toEqual(`Can't fetch any contribution. Please check your username 😬`);
         });
     });
+
+    describe('GitHub HTTP errors', () => {
+        const realFetch = global.fetch;
+        afterEach(() => {
+            global.fetch = realFetch;
+        });
+        const respond = (status: number, headers: Record<string, string> = {}) => {
+            global.fetch = jest.fn().mockResolvedValue(new Response('{}', { status, headers }));
+        };
+
+        it('passes a timeout signal to fetch', async () => {
+            respond(500);
+            await new Fetcher('someone').fetchContributions(31);
+            const init = (global.fetch as jest.Mock).mock.calls[0][1];
+            expect(init.signal).toBeInstanceOf(AbortSignal);
+        });
+
+        it.each([
+            [429, {}],
+            [403, { 'retry-after': '60' }],
+            [403, { 'x-ratelimit-remaining': '0' }],
+        ])('reports a rate limit for %i %j', async (status, headers) => {
+            respond(status, headers);
+            expect(await new Fetcher('someone').fetchContributions(31)).toEqual(
+                '💥 API rate limit exceeded. Please deploy your own instance.',
+            );
+        });
+
+        it('keeps the generic message for other errors', async () => {
+            respond(403);
+            expect(await new Fetcher('someone').fetchContributions(31)).toEqual(
+                `Can't fetch any contribution. Please check your username 😬`,
+            );
+        });
+    });
 });

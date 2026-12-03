@@ -26,4 +26,6 @@ jobs:
               with:
                   node-version: ${{ matrix.node-version }}
             - run: npm ci
+            # lint runs with --fix, so fail if it had to change anything
+            - run: npm run lint && git diff --exit-code
             - run: npm test

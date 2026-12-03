@@ -1,6 +1,11 @@
 import moment from 'moment';
 import { Query, UserDetails, Week, ContributionDay, ResponseOfApi } from 'src/interfaces/interface';
 
+const FETCH_TIMEOUT_MS = 10_000;
+const RATE_LIMIT_MESSAGE = '💥 API rate limit exceeded. Please deploy your own instance.';
+
+class RateLimitError extends Error {}
+
 export class Fetcher {
     private readonly username: string;
     private readonly token: string | undefined;
@@ -48,7 +53,18 @@ export class Fetcher {
                 'User-Agent': 'github-readme-activity-graph',
             },
             body: JSON.stringify(graphQLQuery),
+            // Fail fast instead of holding the request open when GitHub hangs
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         });
+        // 429, or a 403 with Retry-After / an exhausted quota, is a (secondary) rate limit
+        if (
+            response.status === 429 ||
+            (response.status === 403 &&
+                (response.headers.has('retry-after') ||
+                    response.headers.get('x-ratelimit-remaining') === '0'))
+        ) {
+            throw new RateLimitError(`GitHub API rate limited (status ${response.status})`);
+        }
         if (!response.ok) {
             throw new Error(`GitHub API responded with status ${response.status}`);
         }
@@ -79,7 +95,7 @@ export class Fetcher {
                 console.error('API Error: ', apiResponse.data.errors);
                 if (apiResponse.data.errors[0].type === 'RATE_LIMITED') {
                     console.log('GraphQL Error: API rate limit exceeded');
-                    return '💥 API rate limit exceeded. Please deploy your own instance.';
+                    return RATE_LIMIT_MESSAGE;
                 } else {
                     return `Can't fetch any contribution. Please check your username 😬`;
                 }
@@ -124,6 +140,7 @@ export class Fetcher {
             }
         } catch (error) {
             console.log('error: ', error);
+            if (error instanceof RateLimitError) return RATE_LIMIT_MESSAGE;
             return `Can't fetch any contribution. Please check your username 😬`;
         }
     }
