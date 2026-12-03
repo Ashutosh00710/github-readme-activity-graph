@@ -26,6 +26,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force \
     && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=build /app/dist ./dist
-USER node
+# Numeric uid:gid of the image's `node` user, so a pod-level runAsNonRoot can verify it.
+USER 1000:1000
 EXPOSE 5100
 CMD ["node", "dist/main.js"]
