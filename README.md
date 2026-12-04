@@ -4,7 +4,7 @@
 
 <h1 align="center">Github Readme Activity Graph</h1>
 
-A dynamically generated activity graph to show your GitHub activities of last 31 days.
+A dynamically generated activity graph to show your GitHub activities of the last 31 days.
 
 ### ⚠️ NOTICE: DEPLOYMENT MOVED ⚠️
 
@@ -88,7 +88,7 @@ _`username=ashutosh00710&theme=theme_name`_
 |      **tokyo-night**       |  <img src="./asset/tokyo-night.png" height=250 alt="graph"/>   |
 |     **high-contrast**      | <img src="./asset/high-contrast.png" height=250 alt="graph"/>  |
 
-For more themes click [here](https://github.com/Ashutosh00710/github-readme-activity-graph/blob/main/THEMES.md)
+For more themes, click [here](https://github.com/Ashutosh00710/github-readme-activity-graph/blob/main/THEMES.md)
 
 ## Customization
 
@@ -187,18 +187,18 @@ Add the following to your profile README:
    <img alt="Run on Repl.it" src="https://repl.it/badge/github/Ashutosh00710/github-readme-activity-graph" style="height: 40px; width: 190px;" />
  </a>
 
-3. On the page that comes up, choose language as `Node.js` and then click `Import from GitHub` Button
+3. On the page that comes up, choose the language as `Node.js` and then click the `Import from GitHub` Button
 
     ![Replit](./asset/replit1.png)
 
 4. Visit [this link](https://github.com/settings/tokens/new?description=GitHub%20Readme%20Activity%20Graph) to create a new Personal Access Token
 5. Scroll to the bottom and click "**Generate token**"
-6. Wait clone done and add `Secrets` with your `Github token`
+6. Wait for the clone to finish and add `Secrets` with your `GitHub token`
 
     ![Secrets](./asset/replit2.png)
 
-7. Click the green `RUN` button on top, the console will run and at last the url will shows on the right
-8. Now just add the following to your profile readme and you're good to go
+7. Click the green `RUN` button on top; the console will run, and at last the URL will show on the right
+8. Now just add the following to your profile readme, and you're good to go
 
 ```
 ![Github Activity Graph](<url from step 5>/graph?username=<username>)
@@ -243,12 +243,12 @@ After the deployment is complete:
    ![image](https://user-images.githubusercontent.com/3431285/235332677-addafd5f-dce8-4823-9927-05657eec2084.png)
 2. In the `Settings` tab, click on `Environment Variables` and follow steps `9.` and `10.` of `First Method`.
    ![image](https://user-images.githubusercontent.com/3431285/235332731-03207969-b16e-42e4-858a-67b05af7bcc8.png)
-3. Go to `Deployments` tab and redeploy the project.
+3. Go to the `Deployments` tab and redeploy the project.
    ![image](https://user-images.githubusercontent.com/3431285/235332761-1d3ae9c5-0138-447f-a41a-601c73ef3104.png)
 
 #### Finally
 
-Now just add the following to your profile readme and you're good to go.
+Now just add the following to your profile readme, and you're good to go.
 
 ```md
 ![Github Activity Graph](<{your_own_domain_name}.vercel.app>/graph?username=<username>)
@@ -523,6 +523,8 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Ashutosh00710/github-readme-activity-graph&type=Timeline)](https://star-history.com/#Ashutosh00710/github-readme-activity-graph&Timeline)
+[![Star History Chart](https://shieldcn.dev/chart/github/stars/Ashutosh00710/github-readme-activity-graph.svg?bg=transparent&border=false&logo=false&title=github-readme-activity-graph)](https://shieldcn.dev/)
 
+<div align="center">
 ### Made with ❤ and TypeScript <img src="https://www.vectorlogo.zone/logos/typescriptlang/typescriptlang-icon.svg" width="25">
+</div>
