@@ -1,4 +1,4 @@
-# Contributing to Github Readme Activity Graph
+# Contributing to GitHub README Activity Graph
 
 We love your input! We want to make contributing to this project as easy and transparent as possible, whether it's:
 
@@ -10,11 +10,11 @@ We love your input! We want to make contributing to this project as easy and tra
 
 ## Before you contribute
 
-Our aim is to **keep it simple** for the developers to contribute to this project. See the folder structure (with concise description)
+Our aim is to **keep it simple** for the developers to contribute to this project. See the folder structure (with a concise description)
 
 ## How to contribute
 
-1. First up you need to fork (make a copy) of this repo to your Github account.
+1. First up you need to fork (make a copy) of this repo to your GitHub account.
 
 2. Clone (download) your fork to your computer
 
@@ -28,7 +28,7 @@ Our aim is to **keep it simple** for the developers to contribute to this projec
 
 5. [Generate your personal access token](https://github.com/settings/tokens)
 
-6. Create a `.env` file in the root directory and in there write  
+6. Create a `.env` file in the root directory and in it write  
    `TOKEN=<your_generated_token>`
 
    Now, open your terminal and write the following commands:
@@ -55,13 +55,13 @@ Our aim is to **keep it simple** for the developers to contribute to this projec
    Your local changes to the following files would be overwritten by merge. Please commit your changes or stash them before you merge
    ```
 
-   on using `git pull upstream main` use:
+   when using `git pull upstream main` use:
 
    - `git stash`
    - `git pull upstream main`
    - `git stash pop`
 
-   for more info on this [visit](https://bluecast.tech/blog/git-stash/)
+   For more info on this, [visit](https://bluecast.tech/blog/git-stash/)
 
 10. Commit and push the code to your fork
 
@@ -132,7 +132,7 @@ We use GitHub issues to track public bugs. Report a bug by [opening a new issue]
 - A quick summary and/or background
 - Steps to reproduce
   - Be specific!
-  - Give a sample code if you can.
+  - Give sample code if you can.
 - What you expected would happen
 - What actually happens
 - Notes (possibly including why you think this might be happening, or stuff you tried that didn't work)
