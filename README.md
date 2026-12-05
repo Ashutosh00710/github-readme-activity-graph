@@ -523,8 +523,10 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 
 ## Star History
 
-[![Star History Chart](https://shieldcn.dev/chart/github/stars/Ashutosh00710/github-readme-activity-graph.svg?bg=transparent&border=false&logo=false&title=github-readme-activity-graph)](https://shieldcn.dev/)
+[![Star History Chart](https://shieldcn.dev/chart/github/stars/Ashutosh00710/github-readme-activity-graph.svg?bg=transparent&border=false&logo=false&title=GitHub+Readme+Activity+Graph)](https://shieldcn.dev/)
 
 <div align="center">
+
 ### Made with ❤ and TypeScript <img src="https://www.vectorlogo.zone/logos/typescriptlang/typescriptlang-icon.svg" width="25">
+
 </div>
